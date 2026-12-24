@@ -113,7 +113,7 @@ export function Navigation({ ready, onNavigate }: NavigationProps) {
             aria-label="hyāng. — Kembali ke atas"
             className="shrink-0 transition-opacity duration-300 hover:opacity-80 active:scale-[0.98]"
           >
-            <HyangLockup tone="light" size="sm" />
+            <HyangLockup tone="light" size="sm" priority />
           </a>
 
           <nav

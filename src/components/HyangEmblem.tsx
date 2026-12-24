@@ -1,31 +1,35 @@
 interface HyangEmblemProps {
-  tone?: 'light' | 'dark' | 'crimson' | 'crimson-bright';
+  resolution?: 'sm' | 'lg';
   height?: number;
+  priority?: boolean;
   className?: string;
   alt?: string;
 }
 
-const CREST_SRC = {
-  light: '/assets/hyang-crest-light.png',
-  dark: '/assets/hyang-crest-dark.png',
-  crimson: '/assets/hyang-crest-crimson.png',
-  'crimson-bright': '/assets/hyang-crest-crimson-bright.png',
-} as const;
-
 /**
- * Hyang's authentic transparent PNG emblem extracted directly from the official
- * 2026 Menu PDF (Gunungan/Kala filigree resting above hand-drawn HYANG lettering).
+ * Hyang's authentic transparent WebP emblem extracted from the official 2026 Menu PDF.
+ * Uses a 15.5 KB compact WebP for Preloader/Navbar and a 44 KB HD WebP for Etos/Monumental Footer.
  */
 export function HyangEmblem({
-  tone = 'light',
+  resolution = 'lg',
   height,
+  priority = false,
   className = '',
   alt = 'Lambang resmi Hyang The Local Finest',
 }: HyangEmblemProps) {
+  const isSmall = resolution === 'sm';
   return (
     <img
-      src={CREST_SRC[tone]}
+      src={
+        isSmall
+          ? '/assets/hyang-crest-light-sm.webp'
+          : '/assets/hyang-crest-light.webp'
+      }
       alt={alt}
+      width={isSmall ? 128 : 220}
+      height={isSmall ? 192 : 330}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : 'auto'}
       decoding="async"
       style={height ? { height: `${height}px`, width: 'auto' } : undefined}
       className={`block shrink-0 select-none object-contain ${className}`}
@@ -37,6 +41,7 @@ export function HyangEmblem({
 interface HyangLockupProps {
   tone?: 'light' | 'dark' | 'crimson';
   size?: 'sm' | 'md' | 'monument';
+  priority?: boolean;
   className?: string;
 }
 
@@ -48,6 +53,7 @@ interface HyangLockupProps {
 export function HyangLockup({
   tone = 'light',
   size = 'md',
+  priority = false,
   className = '',
 }: HyangLockupProps) {
   const ink =
@@ -64,7 +70,8 @@ export function HyangLockup({
         style={{ color: ink }}
       >
         <HyangEmblem
-          tone={tone}
+          resolution="lg"
+          priority={priority}
           className="h-[clamp(4.4rem,11.2vw,10.2rem)] w-auto"
         />
         <span
@@ -93,7 +100,11 @@ export function HyangLockup({
       } ${className}`}
       style={{ color: ink }}
     >
-      <HyangEmblem tone={tone} height={isSm ? 36 : 56} />
+      <HyangEmblem
+        resolution="sm"
+        priority={priority}
+        height={isSm ? 36 : 56}
+      />
       <span
         aria-hidden="true"
         className={`shrink-0 opacity-60 ${

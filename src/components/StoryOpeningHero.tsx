@@ -58,13 +58,23 @@ export function StoryOpeningHero({ ready, onJumpMenu }: StoryOpeningHeroProps) {
           style={{ clipPath: frameClip }}
           className="absolute inset-0 z-10 overflow-hidden bg-[#161513] will-change-[clip-path]"
         >
-          <motion.img
-            src="/images/real/est-joglo-night-path.webp"
-            alt="Jalan setapak menuju pendopo Joglo Hyang Madiun pada malam hari"
-            fetchPriority="high"
-            style={{ scale: imgScale }}
-            className="h-full w-full object-cover object-center will-change-transform"
-          />
+          <picture className="block h-full w-full">
+            <source
+              media="(max-width: 767px)"
+              srcSet="/images/real/est-joglo-night-path-sm.webp"
+              type="image/webp"
+            />
+            <motion.img
+              src="/images/real/est-joglo-night-path.webp"
+              width={1080}
+              height={1440}
+              alt="Jalan setapak menuju pendopo Joglo Hyang Madiun pada malam hari"
+              fetchPriority="high"
+              decoding="async"
+              style={{ scale: imgScale }}
+              className="h-full w-full object-cover object-center will-change-transform"
+            />
+          </picture>
           <div
             aria-hidden="true"
             className="absolute inset-0"

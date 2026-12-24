@@ -182,6 +182,7 @@ export function DayStoryStoryboard() {
                     src="/images/real/est-window-garden.webp"
                     alt="Teras teduh menghadap taman bunga putih dan papan hyang di pagi hari"
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-center"
                   />
                 </motion.div>
@@ -204,6 +205,7 @@ export function DayStoryStoryboard() {
                   src="/images/real/est-facade-roof.webp"
                   alt="Fasad atap gelap Joglo dengan lambang merah hyang dan tangga masuk"
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top"
                 />
               </motion.div>
@@ -282,6 +284,7 @@ export function DayStoryStoryboard() {
                   src="/images/real/est-bar-clean.webp"
                   alt="Meja open coffee bar dengan kanopi anyam hangat dan toples biji"
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-center"
                 />
               </motion.div>
@@ -302,6 +305,7 @@ export function DayStoryStoryboard() {
                   src="/images/real/est-latte-hands.webp"
                   alt="Barista menyajikan secangkir latte hangat"
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </motion.div>
@@ -342,6 +346,7 @@ export function DayStoryStoryboard() {
                     src={item.src}
                     alt={item.label}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -384,6 +389,7 @@ export function DayStoryStoryboard() {
                   src="/images/real/est-courtyard-dusk.webp"
                   alt="Pelataran beton dan pendopo kayu saat senja"
                   loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover object-center"
                 />
                 <motion.div
@@ -394,6 +400,7 @@ export function DayStoryStoryboard() {
                     src="/images/real/est-joglo-night-inside.webp"
                     alt="Suasana hangat di dalam pendopo Joglo pada malam hari"
                     loading="lazy"
+                    decoding="async"
                     style={{ scale: nightImgScale }}
                     className="h-full w-full object-cover object-center will-change-transform"
                   />
@@ -501,7 +508,7 @@ export function DayStoryStoryboard() {
             className="mb-9 flex justify-center sm:mb-11"
           >
             <HyangEmblem
-              tone="light"
+              resolution="lg"
               className="h-20 w-auto sm:h-24"
               alt="Lambang resmi Hyang The Local Finest"
             />

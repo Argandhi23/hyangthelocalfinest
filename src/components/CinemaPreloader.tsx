@@ -76,7 +76,7 @@ export function CinemaPreloader({ onComplete }: CinemaPreloaderProps) {
               transition: { duration: 0.24, ease: 'easeIn' },
             }}
           >
-            <HyangLockup tone="light" size="md" />
+            <HyangLockup tone="light" size="md" priority />
           </motion.div>
         </motion.div>
       )}
