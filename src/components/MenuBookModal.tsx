@@ -177,10 +177,10 @@ export function MenuBookModal({ initialPage, onClose }: MenuBookModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Buku Menu Hyang"
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 12 }}
-      transition={{ duration: 0.32, ease: EASE_HYANG }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.24, ease: EASE_HYANG }}
       className="fixed inset-0 z-[85] flex flex-col bg-[#131211] text-[#F2EFE9]"
     >
       {/* Top Toolbar */}
@@ -289,9 +289,9 @@ export function MenuBookModal({ initialPage, onClose }: MenuBookModalProps) {
                       height={1301}
                       loading={isActiveTarget ? 'eager' : 'lazy'}
                       fetchPriority={sheet.page === activePage ? 'high' : 'auto'}
-                      decoding="async"
+                      decoding={isActiveTarget ? 'sync' : 'async'}
                       draggable={false}
-                      className="relative z-10 block h-full w-full select-none object-contain"
+                      className="absolute inset-0 z-10 block h-full w-full select-none object-contain"
                     />
                   )}
                 </div>
