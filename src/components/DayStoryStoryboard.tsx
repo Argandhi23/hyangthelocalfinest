@@ -42,7 +42,7 @@ function InkWord({
 
 /**
  * Act II — Architectural Editorial Storyboard ("Satu Hari di Hyang")
- * Transitions seamlessly across real daylight tones:
+ * Grounded in Hyang's real ARCHITECTURE archive; transitions seamlessly across
  * Warm Chalk (#F5F2EB) -> Poured Stone (#EAE5DC) -> Obsidian Night (#0F0E0D).
  */
 export function DayStoryStoryboard() {
@@ -54,18 +54,18 @@ export function DayStoryStoryboard() {
 
   const { scrollYProgress: masterScroll } = useScroll({
     target: storyRef,
-    offset: ['start 75%', 'end 65%'],
+    offset: ['start 75%', 'end 68%'],
   });
   const smoothMaster = useSpring(masterScroll, { stiffness: 90, damping: 26 });
 
   const bgColor = useTransform(
     smoothMaster,
-    [0, 0.3, 0.55, 0.72, 1],
-    ['#F5F2EB', '#F5F2EB', '#EAE5DC', '#171513', '#0F0E0D'],
+    [0, 0.3, 0.5, 0.6, 1],
+    ['#F5F2EB', '#F5F2EB', '#EAE5DC', '#0F0E0D', '#0F0E0D'],
   );
   const inkColor = useTransform(
     smoothMaster,
-    [0, 0.53, 0.7, 1],
+    [0, 0.52, 0.59, 1],
     ['#171513', '#171513', '#F2EFE9', '#F2EFE9'],
   );
 
@@ -87,21 +87,14 @@ export function DayStoryStoryboard() {
   const barMainY = useTransform(barSmooth, [0, 1], [24, -24]);
   const barSideY = useTransform(barSmooth, [0, 1], [-16, 28]);
 
-  // Scene 03 (17.00 -> 21.00): Tall 4:5 portrait dusk-to-night curtain wipe
+  // Scene 03 (17.00 -> 21.00): Grounded Evening Architectural Diptych
   const { scrollYProgress: senjaScroll } = useScroll({
     target: senjaRef,
-    offset: ['start start', 'end end'],
+    offset: ['start end', 'end start'],
   });
-  const senjaSmooth = useSpring(senjaScroll, { stiffness: 105, damping: 26 });
-  const nightWipePercent = useTransform(senjaSmooth, [0.16, 0.84], [100, 0]);
-  const nightClip = useTransform(
-    nightWipePercent,
-    (v) => `inset(${v}% 0% 0% 0%)`,
-  );
-  const nightImgScale = useTransform(senjaSmooth, [0.16, 0.84], [1.07, 1.0]);
-  const progressBarScale = useTransform(senjaSmooth, [0.16, 0.84], [0.15, 1]);
-  const duskTextOpacity = useTransform(senjaSmooth, [0.38, 0.56], [1, 0]);
-  const nightTextOpacity = useTransform(senjaSmooth, [0.54, 0.76], [0, 1]);
+  const senjaSmooth = useSpring(senjaScroll, { stiffness: 95, damping: 26 });
+  const senjaLeftY = useTransform(senjaSmooth, [0, 1], [22, -24]);
+  const senjaRightY = useTransform(senjaSmooth, [0, 1], [-14, 28]);
 
   // Scene 04: Quote ink illumination & monumental Joglo backdrop parallax
   const { scrollYProgress: malamScroll } = useScroll({
@@ -127,7 +120,7 @@ export function DayStoryStoryboard() {
       >
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-14">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
-            {/* Left column: Quiet typography + elevated Joglo architectural drawing + garden veranda */}
+            {/* Left column: Quiet typography + elevated Joglo architectural drawing + sunlit sawah window */}
             <div className="flex flex-col lg:col-span-5">
               <div className="flex items-end justify-between gap-4">
                 <motion.span
@@ -176,11 +169,13 @@ export function DayStoryStoryboard() {
                   whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.9, ease: EASE_HYANG }}
-                  className="photo-frame aspect-[3/4] w-full max-w-[460px]"
+                  className="photo-frame aspect-[4/5] w-full max-w-[460px]"
                 >
                   <img
-                    src="/images/real/est-window-garden.webp"
-                    alt="Teras teduh menghadap taman bunga putih dan papan hyang di pagi hari"
+                    src="/images/real/arch-window-sawah.webp"
+                    width={828}
+                    height={1030}
+                    alt="Jendela kayu terbuka menghadap hamparan sawah hijau dengan meja dan kursi rotan di pagi hari"
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-center"
@@ -199,11 +194,13 @@ export function DayStoryStoryboard() {
                 whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.95, delay: 0.08, ease: EASE_HYANG }}
-                className="photo-frame aspect-[9/14] w-full"
+                className="photo-frame aspect-[828/1260] w-full"
               >
                 <img
-                  src="/images/real/est-facade-roof.webp"
-                  alt="Fasad atap gelap Joglo dengan lambang merah hyang dan tangga masuk"
+                  src="/images/real/arch-facade-roof.webp"
+                  width={828}
+                  height={1260}
+                  alt="Fasad atap gelap Joglo dengan lambang merah hyang dan undakan pintu masuk"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover object-top"
@@ -259,7 +256,6 @@ export function DayStoryStoryboard() {
                 .
               </motion.p>
 
-              {/* Monoline V60 Pour-Over Ritual SVG inspired by Hyang's printed menu cover */}
               <CoffeeRitualSvg
                 className="h-16 w-16 shrink-0 opacity-75 sm:h-20 sm:w-20"
                 delay={0.1}
@@ -281,8 +277,10 @@ export function DayStoryStoryboard() {
                 className="photo-frame aspect-[4/5] w-full"
               >
                 <img
-                  src="/images/real/est-bar-clean.webp"
-                  alt="Meja open coffee bar dengan kanopi anyam hangat dan toples biji"
+                  src="/images/real/arch-coffee-bar.webp"
+                  width={828}
+                  height={1030}
+                  alt="Meja open coffee bar dengan dinding glass-block terang, mesin espresso, dan kabinet kayu jati"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover object-center"
@@ -302,8 +300,10 @@ export function DayStoryStoryboard() {
                 className="photo-frame aspect-[4/5] w-full"
               >
                 <img
-                  src="/images/real/est-latte-hands.webp"
-                  alt="Barista menyajikan secangkir latte hangat"
+                  src="/images/real/arch-espresso-craft.webp"
+                  width={828}
+                  height={1025}
+                  alt="Detail mesin espresso dan grinder di bawah kanopi anyaman rotan hangat"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover"
@@ -312,20 +312,23 @@ export function DayStoryStoryboard() {
             </motion.div>
           </div>
 
-          {/* Minimal 3-Photo Craft Triptych */}
+          {/* Minimal 3-Photo Architectural Craft Triptych */}
           <div className="no-scrollbar mt-12 flex gap-5 overflow-x-auto pb-2 sm:mt-20 sm:grid sm:grid-cols-3 sm:gap-7 sm:overflow-visible">
             {[
               {
-                src: '/images/real/est-magic-milk.webp',
-                label: 'Magic Milk',
+                src: '/images/real/arch-golden-counter.webp',
+                label: 'Cahaya & Bar',
+                alt: 'Sinar matahari sore melintasi meja marmer hitam dan kursi rotan menghadap taman',
               },
               {
-                src: '/images/real/est-wayang-windu.webp',
-                label: 'Wayang Windu',
+                src: '/images/real/arch-bean-loft.webp',
+                label: 'Loteng Biji',
+                alt: 'Karung goni biji kopi tersusun di rak loteng besi dan rotan di bawah atap kayu',
               },
               {
-                src: '/images/real/est-bean-jars.webp',
-                label: 'Biji Sangrai',
+                src: '/images/real/arch-timber-1969.webp',
+                label: 'Kayu 1969',
+                alt: 'Detail ukiran tahun 1969 pada balok kayu jati struktur Joglo Hyang',
               },
             ].map((item, idx) => (
               <motion.figure
@@ -344,7 +347,9 @@ export function DayStoryStoryboard() {
                 <div className="photo-frame aspect-[4/5] w-full">
                   <img
                     src={item.src}
-                    alt={item.label}
+                    width={828}
+                    height={1030}
+                    alt={item.alt}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover"
@@ -377,99 +382,123 @@ export function DayStoryStoryboard() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          17.00 -> 21.00 — SENJA KE MALAM (Silent Gallery Transition)
+          17.00 — 21.00 — SENJA KE MALAM (Grounded Architectural Diptych)
          ═══════════════════════════════════════════════════════════════ */}
-      <section ref={senjaRef} className="relative h-[210svh] sm:h-[225svh]">
-        <div className="sticky top-0 flex h-svh w-full items-center overflow-hidden px-5 py-20 sm:px-8 lg:px-14">
-          <div className="mx-auto grid w-full max-w-[1260px] grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-14">
-            {/* Natural 4:5 Portrait Plate */}
-            <div className="flex justify-center lg:col-span-6 lg:justify-start">
-              <div className="relative aspect-[4/5] h-[48svh] max-h-[520px] w-auto max-w-[86vw] overflow-hidden bg-[#141312] sm:h-[60svh] lg:h-[70svh] lg:max-h-[640px]">
+      <section
+        ref={senjaRef}
+        className="relative overflow-hidden py-24 sm:py-36 lg:py-44"
+      >
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-14">
+          {/* Calm Editorial Header + Scroll-Driven Horizon Dial */}
+          <div className="grid grid-cols-1 items-end gap-6 pb-14 sm:pb-20 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <span className="tabular-nums text-[0.82rem] text-[#E6B88A]">
+                17.00 — 21.00
+              </span>
+              <motion.h2
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.78, ease: EASE_HYANG }}
+                className="display-section mt-3 font-serif-editorial"
+              >
+                Dari pelataran ke hangat pendopo.
+              </motion.h2>
+            </div>
+
+            <div className="flex items-end lg:col-span-4 lg:col-start-9 lg:justify-end">
+              <HorizonArcSvg
+                progress={senjaSmooth}
+                className="h-12 w-44 sm:h-14 sm:w-52"
+              />
+            </div>
+          </div>
+
+          {/* Staggered Two-Beat Architectural Gallery (Zero Sliced Overlap) */}
+          <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-12">
+            {/* 17.00 — Courtyard Dusk Plate */}
+            <motion.article
+              style={{ y: senjaLeftY }}
+              className="will-change-transform lg:col-span-6"
+            >
+              <motion.div
+                initial={{ clipPath: 'inset(7% 0% 0% 0%)', opacity: 0.85 }}
+                whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.9, ease: EASE_HYANG }}
+                className="photo-frame aspect-[4/5] w-full"
+              >
                 <img
-                  src="/images/real/est-courtyard-dusk.webp"
-                  alt="Pelataran beton dan pendopo kayu saat senja"
+                  src="/images/real/arch-courtyard-senja.webp"
+                  width={828}
+                  height={1030}
+                  alt="Pelataran bangku beton putih, kerikil, pohon tengah, dan bangunan Joglo beratap genteng"
                   loading="lazy"
                   decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  className="h-full w-full object-cover object-center"
                 />
-                <motion.div
-                  style={{ clipPath: nightClip }}
-                  className="absolute inset-0 h-full w-full will-change-[clip-path]"
-                >
-                  <motion.img
-                    src="/images/real/est-joglo-night-inside.webp"
-                    alt="Suasana hangat di dalam pendopo Joglo pada malam hari"
-                    loading="lazy"
-                    decoding="async"
-                    style={{ scale: nightImgScale }}
-                    className="h-full w-full object-cover object-center will-change-transform"
-                  />
-                </motion.div>
-              </div>
-            </div>
+              </motion.div>
 
-            {/* Quiet Crossfading Evening Beats + Scroll-Driven Dusk-to-Night Horizon Arc */}
-            <div className="flex flex-col gap-5 lg:col-span-6">
-              <div className="flex items-center gap-4">
-                <HorizonArcSvg
-                  progress={senjaSmooth}
-                  className="h-10 w-36 sm:h-12 sm:w-44"
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7, delay: 0.08, ease: EASE_HYANG }}
+                className="mt-6 border-t border-current/14 pt-5"
+              >
+                <span className="tabular-nums text-[0.8rem] text-[#E6B88A]">
+                  17.00
+                </span>
+                <h3 className="mt-1.5 font-serif-editorial text-[1.9rem] leading-[1.08] sm:text-[2.3rem]">
+                  Senja turun di pelataran.
+                </h3>
+                <p className="mt-2.5 max-w-[36ch] text-[0.92rem] leading-[1.68] opacity-70">
+                  Angin sawah mulai sejuk, bangku semen perlahan terisi.
+                </p>
+              </motion.div>
+            </motion.article>
+
+            {/* 21.00 — Glowing Pendopo & Carved Gebyok Night Plate */}
+            <motion.article
+              style={{ y: senjaRightY }}
+              className="will-change-transform lg:col-span-5 lg:col-start-8 lg:mt-28"
+            >
+              <motion.div
+                initial={{ clipPath: 'inset(7% 0% 0% 0%)', opacity: 0.85 }}
+                whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.95, delay: 0.08, ease: EASE_HYANG }}
+                className="photo-frame aspect-[4/5] w-full"
+              >
+                <img
+                  src="/images/real/arch-gebyok-night.webp"
+                  width={828}
+                  height={1038}
+                  alt="Suasana hangat malam di dalam pendopo Joglo dengan gebyok kayu ukir dan lampu gantung antik"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center"
                 />
-                <div
-                  aria-hidden="true"
-                  className="relative h-px flex-1 bg-current/16 sm:hidden"
-                >
-                  <motion.div
-                    style={{ scaleX: progressBarScale }}
-                    className="h-full w-full origin-left bg-[#CAA070]"
-                  />
-                </div>
-              </div>
+              </motion.div>
 
-              <div className="flex items-center gap-6 lg:gap-9">
-                <div
-                  aria-hidden="true"
-                  className="relative hidden h-28 w-px shrink-0 bg-current/18 sm:block"
-                >
-                  <motion.div
-                    style={{ scaleY: progressBarScale }}
-                    className="h-full w-full origin-top bg-[#CAA070]"
-                  />
-                </div>
-
-                <div className="relative min-h-[132px] flex-1 sm:min-h-[186px]">
-                  <motion.div
-                    style={{ opacity: duskTextOpacity }}
-                    className="absolute inset-0 flex flex-col justify-center"
-                  >
-                    <span className="tabular-nums text-[0.84rem] text-[#E6B88A]">
-                      17.00
-                    </span>
-                    <h3 className="mt-2 font-serif-editorial text-[2.1rem] leading-[1.06] sm:text-[3rem] lg:text-[3.5rem]">
-                      Senja turun di pelataran.
-                    </h3>
-                    <p className="mt-3 max-w-[34ch] text-[0.94rem] leading-[1.68] opacity-74">
-                      Angin sawah mulai sejuk, bangku semen perlahan terisi.
-                    </p>
-                  </motion.div>
-
-                  <motion.div
-                    style={{ opacity: nightTextOpacity }}
-                    className="absolute inset-0 flex flex-col justify-center"
-                  >
-                    <span className="tabular-nums text-[0.84rem] text-[#E6B88A]">
-                      21.00
-                    </span>
-                    <h3 className="mt-2 font-serif-editorial text-[2.1rem] leading-[1.06] sm:text-[3rem] lg:text-[3.5rem]">
-                      Lampu pendopo menyala hangat.
-                    </h3>
-                    <p className="mt-3 max-w-[34ch] text-[0.94rem] leading-[1.68] opacity-74">
-                      Obrolan mengalir pelan hingga tengah malam.
-                    </p>
-                  </motion.div>
-                </div>
-              </div>
-            </div>
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7, delay: 0.12, ease: EASE_HYANG }}
+                className="mt-6 border-t border-current/14 pt-5"
+              >
+                <span className="tabular-nums text-[0.8rem] text-[#E6B88A]">
+                  21.00
+                </span>
+                <h3 className="mt-1.5 font-serif-editorial text-[1.9rem] leading-[1.08] sm:text-[2.3rem]">
+                  Lampu pendopo menyala hangat.
+                </h3>
+                <p className="mt-2.5 max-w-[36ch] text-[0.92rem] leading-[1.68] opacity-70">
+                  Obrolan mengalir pelan hingga tengah malam.
+                </p>
+              </motion.div>
+            </motion.article>
           </div>
         </div>
       </section>

@@ -44,8 +44,8 @@ export function MenuPdfSection({ onOpenMenuBook }: MenuPdfSectionProps) {
               <div className="relative overflow-hidden border border-[#171513]/12 bg-white shadow-[0_24px_60px_rgba(23,21,19,0.1)]">
                 <img
                   src="/images/menu-pdf/page_01_cover.webp"
-                  width={560}
-                  height={792}
+                  width={680}
+                  height={962}
                   alt="Sampul Buku Menu Hyang The Local Finest"
                   loading="lazy"
                   decoding="async"

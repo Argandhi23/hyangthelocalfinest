@@ -271,7 +271,7 @@ export function MenuBookModal({ initialPage, onClose }: MenuBookModalProps) {
                 }}
                 className="scroll-mt-4 overflow-hidden bg-[#F5F2EB] shadow-[0_14px_40px_rgba(0,0,0,0.45)]"
               >
-                <div className="relative aspect-[920/1301] w-full bg-[#EAE5DC]">
+                <div className="relative aspect-[1440/2037] w-full bg-[#EAE5DC]">
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 flex items-center justify-center"
@@ -285,8 +285,8 @@ export function MenuBookModal({ initialPage, onClose }: MenuBookModalProps) {
                     <img
                       src={sheet.image}
                       alt={`Buku Menu Hyang Halaman ${sheet.page}: ${sheet.title}`}
-                      width={920}
-                      height={1301}
+                      width={1440}
+                      height={2037}
                       loading={isActiveTarget ? 'eager' : 'lazy'}
                       fetchPriority={sheet.page === activePage ? 'high' : 'auto'}
                       decoding={isActiveTarget ? 'sync' : 'async'}

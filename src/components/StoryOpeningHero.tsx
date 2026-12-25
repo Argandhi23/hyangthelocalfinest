@@ -61,14 +61,14 @@ export function StoryOpeningHero({ ready, onJumpMenu }: StoryOpeningHeroProps) {
           <picture className="block h-full w-full">
             <source
               media="(max-width: 767px)"
-              srcSet="/images/real/est-joglo-night-path-sm.webp"
+              srcSet="/images/real/arch-hero-pendopo-sm.webp"
               type="image/webp"
             />
             <motion.img
-              src="/images/real/est-joglo-night-path.webp"
-              width={1080}
-              height={1440}
-              alt="Jalan setapak menuju pendopo Joglo Hyang Madiun pada malam hari"
+              src="/images/real/arch-hero-pendopo.webp"
+              width={828}
+              height={1027}
+              alt="Interior pendopo Joglo Hyang Madiun dengan lampu gantung antik dan kaso kayu"
               fetchPriority="high"
               decoding="async"
               style={{ scale: imgScale }}
