@@ -3,7 +3,10 @@ import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { HYANG_INFO } from '../data/hyangData';
 import { EASE_HYANG } from '../lib/motionTokens';
-import { ArchitecturalCornerTicks } from './HyangOrnaments';
+import {
+  ArchitecturalCornerTicks,
+  JogloArchitecturalSvg,
+} from './HyangOrnaments';
 
 interface StoryOpeningHeroProps {
   ready: boolean;
@@ -11,170 +14,193 @@ interface StoryOpeningHeroProps {
 }
 
 /**
- * Act I — Scroll-Expanding Cinema Doorway
- * Pure Instrument Serif split title framing Hyang's real evening Joglo entrance;
- * scrolling on both phone and desktop widens the aperture edge-to-edge.
+ * Act I — Asymmetric Architectural Editorial Hero
+ * Respects the native portrait proportion of Hyang's real Joglo facade on both laptop
+ * and phone, animated with a crisp vertical shutter unveil, staggered masked typography,
+ * and gentle scroll-linked depth parallax (zero zoomed/cropped widescreen distortion).
  */
 export function StoryOpeningHero({ ready, onJumpMenu }: StoryOpeningHeroProps) {
-  const runwayRef = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
-    target: runwayRef,
-    offset: ['start start', 'end end'],
+    target: heroRef,
+    offset: ['start start', 'end start'],
   });
 
   const smooth = useSpring(scrollYProgress, {
-    stiffness: 115,
+    stiffness: 110,
     damping: 26,
     mass: 0.4,
   });
 
-  const insetY = useTransform(smooth, [0, 0.72], [14, 0]);
-  const insetX = useTransform(smooth, [0, 0.72], [17, 0]);
-  const frameClip = useTransform(
-    [insetY, insetX],
-    ([y, x]) => `inset(${y}% ${x}% ${y}% ${x}%)`,
-  );
-  const imgScale = useTransform(smooth, [0, 1], [1.12, 1.0]);
-  const ticksOpacity = useTransform(smooth, [0, 0.32], [1, 0]);
-
-  const topTitleY = useTransform(smooth, [0, 0.56], ['0%', '-115%']);
-  const bottomTitleY = useTransform(smooth, [0, 0.56], ['0%', '115%']);
-  const titleOpacity = useTransform(smooth, [0, 0.5], [1, 0]);
-
-  const insideOpacity = useTransform(smooth, [0.56, 0.86], [0, 1]);
-  const insideY = useTransform(smooth, [0.56, 0.86], [22, 0]);
-  const actionOpacity = useTransform(smooth, [0, 0.25], [1, 0]);
+  const textY = useTransform(smooth, [0, 1], [0, -34]);
+  const plateY = useTransform(smooth, [0, 1], [0, 38]);
+  const imageDrift = useTransform(smooth, [0, 1], [1.0, 1.06]);
 
   return (
     <section
       id="beranda"
-      ref={runwayRef}
-      className="relative h-[170svh] w-full bg-[#0F0E0D] text-[#F2EFE9] sm:h-[185svh]"
+      ref={heroRef}
+      className="relative flex min-h-svh w-full items-center overflow-hidden bg-[#0F0E0D] pb-14 pt-24 text-[#F2EFE9] sm:pb-18 sm:pt-28 lg:pb-16 lg:pt-24"
     >
-      <div className="sticky top-0 flex h-svh w-full flex-col justify-between overflow-hidden">
-        {/* Expanding Full-Bleed Aperture */}
-        <motion.div
-          style={{ clipPath: frameClip }}
-          className="absolute inset-0 z-10 overflow-hidden bg-[#161513] will-change-[clip-path]"
-        >
-          <picture className="block h-full w-full">
-            <source
-              media="(max-width: 767px)"
-              srcSet="/images/real/arch-hero-pendopo-sm.webp"
-              type="image/webp"
-            />
-            <motion.img
-              src="/images/real/arch-hero-pendopo.webp"
-              width={828}
-              height={1027}
-              alt="Interior pendopo Joglo Hyang Madiun dengan lampu gantung antik dan kaso kayu"
-              fetchPriority="high"
-              decoding="async"
-              style={{ scale: imgScale }}
-              className="h-full w-full object-cover object-center will-change-transform"
-            />
-          </picture>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(15,14,13,0.44) 0%, rgba(15,14,13,0.12) 46%, rgba(15,14,13,0.72) 100%)',
-            }}
-          />
-        </motion.div>
+      {/* Whisper-quiet architectural Joglo blueprint line in background negative space */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-16 bottom-8 hidden text-[#F2EFE9]/[0.04] lg:block"
+      >
+        <JogloArchitecturalSvg
+          animateOnView={false}
+          showAccentDot={false}
+          delay={0.28}
+          className="h-auto w-[460px]"
+        />
+      </div>
 
-        {/* Architectural Corner Registration Marks framing the initial doorway */}
-        <motion.div
-          style={{ opacity: ticksOpacity }}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-[14%_17%] z-10"
-        >
-          <ArchitecturalCornerTicks tone="light" className="-inset-2.5" />
-        </motion.div>
-
-        {/* Quiet Sculptural Split Typography */}
-        <div className="pointer-events-none relative z-20 mx-auto flex h-full w-full max-w-[1400px] flex-col justify-between px-5 pb-9 pt-24 sm:px-8 sm:pb-12 sm:pt-28 lg:px-14">
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-14">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Sculptural Masked Typography & Manifesto */}
           <motion.div
-            style={{ y: topTitleY, opacity: titleOpacity }}
-            className="will-change-transform"
+            style={{ y: textY }}
+            className="flex flex-col justify-center will-change-transform lg:col-span-6"
           >
-            <h1 className="display-hero overflow-hidden font-serif-editorial text-[#F5F2EB]">
-              <motion.span
-                initial={{ y: '108%' }}
-                animate={ready ? { y: '0%' } : { y: '108%' }}
-                transition={{ duration: 0.9, delay: 0.1, ease: EASE_HYANG }}
-                className="block"
-              >
-                Merayakan
-              </motion.span>
-            </h1>
-          </motion.div>
-
-          <motion.div
-            style={{ y: bottomTitleY, opacity: titleOpacity }}
-            className="flex items-end justify-between gap-4 will-change-transform"
-          >
-            {/* Minimal wordless scroll pulse */}
-            <motion.div
-              aria-hidden="true"
-              style={{ opacity: actionOpacity }}
-              initial={{ opacity: 0, y: 8 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-              transition={{ duration: 0.7, delay: 0.36, ease: EASE_HYANG }}
-              className="pb-1"
-            >
-              <span className="relative block h-9 w-px overflow-hidden bg-[#F2EFE9]/22">
-                <span className="scroll-cue-drop absolute left-0 top-0 h-3 w-full bg-[#F2EFE9]/85" />
-              </span>
-            </motion.div>
-
-            <div className="flex flex-col items-end text-right">
-              <div className="display-hero overflow-hidden font-serif-editorial italic text-[#F5F2EB]">
+            <h1 className="display-hero font-serif-editorial text-[#F5F2EB]">
+              <span className="block overflow-hidden pb-[0.06em]">
                 <motion.span
                   initial={{ y: '108%' }}
                   animate={ready ? { y: '0%' } : { y: '108%' }}
-                  transition={{ duration: 0.9, delay: 0.18, ease: EASE_HYANG }}
+                  transition={{ duration: 0.88, delay: 0.08, ease: EASE_HYANG }}
+                  className="block"
+                >
+                  Merayakan
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-[0.08em] italic sm:pl-[0.38em]">
+                <motion.span
+                  initial={{ y: '108%' }}
+                  animate={ready ? { y: '0%' } : { y: '108%' }}
+                  transition={{ duration: 0.9, delay: 0.17, ease: EASE_HYANG }}
                   className="block"
                 >
                   Pulang.
                 </motion.span>
-              </div>
+              </span>
+            </h1>
+
+            {/* Expanding Architectural Hairline */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              animate={ready ? { scaleX: 1 } : { scaleX: 0 }}
+              transition={{ duration: 0.85, delay: 0.28, ease: EASE_HYANG }}
+              className="mt-7 h-px w-16 origin-left bg-[#F2EFE9]/28 sm:mt-9"
+            />
+
+            {/* Manifesto Line */}
+            <div className="mt-6 overflow-hidden sm:mt-7">
+              <motion.p
+                initial={{ y: '100%', opacity: 0 }}
+                animate={
+                  ready ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0 }
+                }
+                transition={{ duration: 0.8, delay: 0.34, ease: EASE_HYANG }}
+                className="font-serif-editorial text-[1.45rem] italic leading-[1.24] text-[#F2EFE9]/82 sm:text-[1.85rem] lg:text-[2.1rem]"
+              >
+                {HYANG_INFO.manifestoMain}
+              </motion.p>
+            </div>
+
+            {/* Quiet Action Row + Minimal Scroll Cue */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.72, delay: 0.44, ease: EASE_HYANG }}
+              className="mt-8 flex items-center gap-7 sm:mt-10"
+            >
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.96 }}
+                onClick={onJumpMenu}
+                className="hyang-cta hyang-cta--invert group inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#F2EFE9]/30 px-5 py-2.5 text-[0.84rem] font-medium text-[#F2EFE9] transition-[border-color,transform] duration-300 hover:border-[#F2EFE9]"
+              >
+                <span aria-hidden="true" className="hyang-cta-fill" />
+                <span className="hyang-cta-label-wrap">
+                  <span className="hyang-cta-label hyang-cta-label--primary">
+                    Buku Menu
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="hyang-cta-label hyang-cta-label--clone text-[#0F0E0D]"
+                  >
+                    Buku Menu
+                  </span>
+                </span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-colors duration-300 group-hover:text-[#0F0E0D]"
+                  strokeWidth={1.65}
+                />
+              </motion.button>
+
+              <span
+                aria-hidden="true"
+                className="relative block h-8 w-px overflow-hidden bg-[#F2EFE9]/20"
+              >
+                <span className="scroll-cue-drop absolute left-0 top-0 h-3 w-full bg-[#F2EFE9]/85" />
+              </span>
+            </motion.div>
+          </motion.div>
+
+          {/* Right Column: Crisp Native-Proportion Joglo Facade Portrait with Curtain Unveil */}
+          <motion.div
+            style={{ y: plateY }}
+            className="flex justify-center will-change-transform lg:col-span-5 lg:col-start-8 lg:justify-end"
+          >
+            <div className="relative w-full max-w-[440px] lg:max-w-[460px]">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={ready ? { opacity: 1 } : { opacity: 0 }}
+                transition={{ duration: 0.7, delay: 0.45, ease: EASE_HYANG }}
+              >
+                <ArchitecturalCornerTicks tone="light" className="-inset-2.5" />
+              </motion.div>
 
               <motion.div
-                style={{ opacity: actionOpacity }}
-                initial={{ opacity: 0, y: 8 }}
-                animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-                transition={{ duration: 0.65, delay: 0.32, ease: EASE_HYANG }}
-                className="pointer-events-auto mt-5"
+                initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+                animate={
+                  ready
+                    ? { clipPath: 'inset(0% 0% 0% 0%)' }
+                    : { clipPath: 'inset(100% 0% 0% 0%)' }
+                }
+                transition={{ duration: 1.05, delay: 0.14, ease: EASE_HYANG }}
+                className="photo-frame aspect-[4/5] w-full max-h-[72svh] bg-[#161513] will-change-[clip-path] sm:aspect-[828/1160] lg:max-h-[76svh]"
               >
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.96 }}
-                  onClick={onJumpMenu}
-                  className="editorial-link group cursor-pointer text-[0.86rem] text-[#F2EFE9]/84 transition-colors hover:text-[#F5F2EB]"
+                <motion.div
+                  initial={{ scale: 1.1 }}
+                  animate={ready ? { scale: 1 } : { scale: 1.1 }}
+                  transition={{ duration: 1.2, delay: 0.14, ease: EASE_HYANG }}
+                  className="h-full w-full"
                 >
-                  <span>Buku Menu</span>
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 opacity-70 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                    strokeWidth={1.6}
-                  />
-                </motion.button>
+                  <picture className="block h-full w-full">
+                    <source
+                      media="(max-width: 767px)"
+                      srcSet="/images/real/arch-facade-roof-sm.webp"
+                      type="image/webp"
+                    />
+                    <motion.img
+                      src="/images/real/arch-facade-roof.webp"
+                      width={828}
+                      height={1260}
+                      alt="Fasad atap gelap Joglo Hyang dengan lambang merah dan pintu kayu hangat di Madiun"
+                      fetchPriority="high"
+                      decoding="async"
+                      style={{ scale: imageDrift }}
+                      className="h-full w-full object-cover object-top will-change-transform"
+                    />
+                  </picture>
+                </motion.div>
               </motion.div>
             </div>
           </motion.div>
         </div>
-
-        {/* Single Manifesto Line once full-bleed */}
-        <motion.div
-          style={{ opacity: insideOpacity, y: insideY }}
-          className="pointer-events-none absolute inset-x-0 bottom-11 z-20 mx-auto max-w-[1400px] px-5 sm:bottom-16 sm:px-8 lg:px-14"
-        >
-          <p className="font-serif-editorial text-[2rem] italic leading-[1.08] text-[#F5F2EB] sm:text-[3.1rem] lg:text-[3.6rem]">
-            {HYANG_INFO.manifestoMain}
-          </p>
-        </motion.div>
       </div>
     </section>
   );

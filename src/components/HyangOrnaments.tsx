@@ -94,7 +94,7 @@ export function JogloArchitecturalSvg({
         transition={{ duration: 0.9, delay: delay + 0.2, ease: EASE_HYANG }}
       />
 
-      {/* Timber fascia beam (blandar) + Saka Guru colonnade + doorway frame */}
+      {/* Timber fascia beam (blandar) + Saka Guru colonnade */}
       <motion.path
         d="M34 75 H226 M48 75 V90 M84 75 V90 M114 75 V90 M146 75 V90 M176 75 V90 M212 75 V90"
         stroke="currentColor"
@@ -127,7 +127,6 @@ export function JogloArchitecturalSvg({
         transition={{ duration: 0.85, delay: delay + 0.3, ease: EASE_HYANG }}
       />
 
-      {/* Quiet vermilion accent dot at the mustaka heart */}
       {showAccentDot && (
         <motion.circle
           cx="130"
@@ -145,9 +144,136 @@ export function JogloArchitecturalSvg({
 }
 
 /**
+ * Modern Architectural Joglo Evening Light-Study (replaces cartoon sun/moon arc).
+ * As the visitor scrolls from 17.00 to 21.00, warm pendopo interior bays gently
+ * illuminate beneath the Joglo eaves alongside a razor-clean architectural scale bar.
+ */
+export function JogloEveningStudySvg({
+  progress,
+  className = 'w-56 sm:w-64',
+}: {
+  progress: MotionValue<number>;
+  className?: string;
+}) {
+  const lanternGlow = useTransform(progress, [0.18, 0.72], [0.06, 0.85]);
+  const scaleFill = useTransform(progress, [0.15, 0.8], [0.12, 1]);
+  const roofShiftY = useTransform(progress, [0, 1], [3, -3]);
+
+  return (
+    <div aria-hidden="true" className={`flex flex-col gap-3 ${className}`}>
+      <motion.svg
+        viewBox="0 0 260 98"
+        fill="none"
+        style={{ y: roofShiftY }}
+        className="h-auto w-full text-[#F2EFE9]/72 will-change-transform"
+      >
+        <defs>
+          <linearGradient
+            id="hyangPendopoWarmLight"
+            x1="130"
+            y1="72"
+            x2="130"
+            y2="92"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#E6B88A" stopOpacity="0.46" />
+            <stop offset="100%" stopColor="#E6B88A" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        {/* Scroll-lit warm pendopo interior lantern wash under timber eaves */}
+        <motion.g style={{ opacity: lanternGlow }}>
+          <rect
+            x="48"
+            y="74"
+            width="164"
+            height="17"
+            fill="url(#hyangPendopoWarmLight)"
+          />
+          {/* Subtle central chandelier pin light */}
+          <line
+            x1="130"
+            y1="74"
+            x2="130"
+            y2="80"
+            stroke="#E6B88A"
+            strokeWidth="0.9"
+          />
+          <circle cx="130" cy="81.5" r="2.2" fill="#E6B88A" />
+        </motion.g>
+
+        {/* Mustaka crown & steep Brunjung elevation */}
+        <motion.path
+          d="M130 6 V11 M125.5 14 L130 10 L134.5 14 L130 18 Z M130 18 C122 28 109 41 96 50 H164 C151 41 138 28 130 18 Z"
+          stroke="currentColor"
+          strokeWidth="1.15"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0, opacity: 0 }}
+          whileInView={{ pathLength: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.9, ease: EASE_HYANG }}
+        />
+
+        {/* Inner Brunjung hip lines & clay-tile rhythm */}
+        <motion.path
+          d="M130 18 L113 50 M130 18 L147 50 M117 31 H143 M108 40.5 H152"
+          stroke="currentColor"
+          strokeWidth="0.8"
+          strokeOpacity="0.4"
+          strokeLinecap="round"
+          initial={{ pathLength: 0, opacity: 0 }}
+          whileInView={{ pathLength: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.85, delay: 0.12, ease: EASE_HYANG }}
+        />
+
+        {/* Sweeping Penanggap / Emperan eaves */}
+        <motion.path
+          d="M96 50 C72 59 42 66 12 69.5 C16 71 21 71.5 27 71.5 H233 C239 71.5 244 71 248 69.5 C218 66 188 59 164 50"
+          stroke="currentColor"
+          strokeWidth="1.15"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0, opacity: 0 }}
+          whileInView={{ pathLength: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 1.0, delay: 0.08, ease: EASE_HYANG }}
+        />
+
+        {/* Saka Guru colonnade, threshold & stepped batur plinth */}
+        <motion.path
+          d="M34 74.5 H226 M48 74.5 V90 M84 74.5 V90 M114 74.5 V90 M146 74.5 V90 M176 74.5 V90 M212 74.5 V90 M24 91 H236 M12 95 H248"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeOpacity="0.62"
+          strokeLinecap="round"
+          initial={{ pathLength: 0, opacity: 0 }}
+          whileInView={{ pathLength: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.9, delay: 0.16, ease: EASE_HYANG }}
+        />
+      </motion.svg>
+
+      {/* Clean architectural elevation timeline scale (17.00 -> 21.00) */}
+      <div className="flex items-center gap-3 text-[0.72rem] tabular-nums text-[#F2EFE9]/52">
+        <span>17.00</span>
+        <span className="relative h-px flex-1 bg-[#F2EFE9]/18">
+          <motion.span
+            style={{ scaleX: scaleFill }}
+            className="absolute inset-0 origin-left bg-[#E6B88A]"
+          />
+        </span>
+        <span className="text-[#E6B88A]">21.00</span>
+      </div>
+    </div>
+  );
+}
+
+/**
  * Full-width Architectural Section Transition Bridge.
  * Places a refined Joglo roofline silhouette / Javanese ridge seamlessly across
- * section color boundaries (Dark <-> Warm Chalk) or within a storyboard seam.
+ * section color boundaries (Dark <-> Warm Chalk).
  */
 export function JogloSectionBridge({
   topColor,
@@ -183,7 +309,6 @@ export function JogloSectionBridge({
         fill="none"
         className="block h-[54px] w-full sm:h-[74px] lg:h-[86px]"
       >
-        {/* Solid architectural stepped Joglo transition polygon */}
         {isInverted ? (
           <path
             d="M0 24 H576 C622 24 662 34 686 48 L720 68 L754 48 C778 34 818 24 864 24 H1440 V88 H0 Z"
@@ -196,7 +321,6 @@ export function JogloSectionBridge({
           />
         )}
 
-        {/* Crisp animated drafting line tracing the Joglo ridge */}
         <motion.path
           d={
             isInverted
@@ -211,7 +335,6 @@ export function JogloSectionBridge({
           transition={{ duration: 1.15, ease: EASE_HYANG }}
         />
 
-        {/* Delicate parallel architectural shadow line + mustaka diamond at apex */}
         <motion.path
           d={
             isInverted
@@ -246,8 +369,7 @@ export function JogloSectionBridge({
 }
 
 /**
- * Minimal Inline Joglo Ridge Seam Divider for intra-storyboard section changes
- * (e.g. between 09.00 Pagi -> 14.00 Meja Seduh -> 17.00 Senja).
+ * Minimal Inline Joglo Ridge Seam Divider for intra-storyboard section changes.
  */
 export function JogloInlineDivider({
   className = '',
@@ -310,7 +432,6 @@ export function JogloInlineDivider({
 
 /**
  * Distilled Javanese Kawung four-petal geometric diamond.
- * Used as a crisp ticker separator replacing plain punctuation.
  */
 export function KawungDiamondSvg({
   className = 'w-3.5 h-3.5',
@@ -355,7 +476,6 @@ export function KawungDiamondSvg({
 
 /**
  * Monoline fine-art pour-over coffee ritual vector.
- * Echoes the fine-line V60 carafe & cup illustrations printed on Hyang's official menu cover.
  */
 export function CoffeeRitualSvg({
   className = 'w-20 h-20',
@@ -442,88 +562,6 @@ export function CoffeeRitualSvg({
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.45, delay: delay + 0.42, ease: EASE_HYANG }}
       />
-    </svg>
-  );
-}
-
-/**
- * Scroll-driven Dusk-to-Night Horizon Dial (17.00 -> 21.00) with Joglo silhouette.
- * Pure GPU transform/opacity synced with scroll progress on both mobile and desktop.
- */
-export function HorizonArcSvg({
-  progress,
-  className = 'w-44 h-12',
-}: {
-  progress: MotionValue<number>;
-  className?: string;
-}) {
-  const sunX = useTransform(progress, [0.16, 0.82], [0, 56]);
-  const sunY = useTransform(progress, [0.16, 0.5, 0.82], [0, -7, 12]);
-  const sunOpacity = useTransform(
-    progress,
-    [0.16, 0.62, 0.82],
-    [0.95, 0.75, 0.15],
-  );
-
-  const moonOpacity = useTransform(progress, [0.48, 0.76], [0.12, 0.95]);
-  const moonScale = useTransform(progress, [0.48, 0.8], [0.82, 1]);
-
-  return (
-    <svg
-      viewBox="0 0 180 48"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <line
-        x1="4"
-        y1="38"
-        x2="176"
-        y2="38"
-        stroke="currentColor"
-        strokeOpacity="0.22"
-        strokeWidth="1"
-      />
-      <path
-        d="M24 38 C52 8 128 8 156 38"
-        stroke="currentColor"
-        strokeOpacity="0.28"
-        strokeWidth="1"
-        strokeDasharray="2.5 3.5"
-      />
-      {/* Refined miniature Joglo silhouette on the horizon */}
-      <path
-        d="M90 29 L85 34 H95 Z M77 38 C81 37 83 35.5 85 34 H95 C97 35.5 99 37 103 38"
-        stroke="currentColor"
-        strokeOpacity="0.62"
-        strokeWidth="1"
-        strokeLinejoin="round"
-      />
-      <motion.g style={{ x: sunX, y: sunY, opacity: sunOpacity }}>
-        <circle cx="42" cy="24" r="4.2" fill="#E6B88A" />
-        <circle
-          cx="42"
-          cy="24"
-          r="7.5"
-          stroke="#E6B88A"
-          strokeOpacity="0.35"
-          strokeWidth="0.9"
-        />
-      </motion.g>
-      <motion.g
-        style={{
-          opacity: moonOpacity,
-          scale: moonScale,
-          transformOrigin: '138px 20px',
-        }}
-      >
-        <path
-          d="M141 15.5 C137.4 16 135 19.3 135.8 22.8 C136.5 25.8 139.5 27.6 142.4 26.9 C140.2 26.7 138.6 24.9 138.4 22.4 C138.2 19.6 139.4 17 141 15.5 Z"
-          fill="#CAA070"
-        />
-        <circle cx="128" cy="14" r="1.1" fill="#F5F2EB" fillOpacity="0.7" />
-        <circle cx="148" cy="18" r="0.9" fill="#F5F2EB" fillOpacity="0.55" />
-      </motion.g>
     </svg>
   );
 }

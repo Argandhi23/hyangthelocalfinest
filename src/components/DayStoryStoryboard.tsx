@@ -8,11 +8,11 @@ import {
 } from 'motion/react';
 import { HYANG_INFO, SWARGI_LOTS } from '../data/hyangData';
 import { EASE_HYANG } from '../lib/motionTokens';
-import { HyangEmblem } from './HyangEmblem';
+import { HyangEmblem, HyangPhotoStamp } from './HyangEmblem';
 import {
   CoffeeRitualSvg,
-  HorizonArcSvg,
   JogloArchitecturalSvg,
+  JogloEveningStudySvg,
   JogloInlineDivider,
   KawungDiamondSvg,
 } from './HyangOrnaments';
@@ -42,8 +42,8 @@ function InkWord({
 
 /**
  * Act II — Architectural Editorial Storyboard ("Satu Hari di Hyang")
- * Grounded in Hyang's real ARCHITECTURE archive; transitions seamlessly across
- * Warm Chalk (#F5F2EB) -> Poured Stone (#EAE5DC) -> Obsidian Night (#0F0E0D).
+ * Grounded in Hyang's official ARCHITECTURE series; every gallery frame carries the
+ * unified crimson hyāng. stamp for consistent visual authority.
  */
 export function DayStoryStoryboard() {
   const storyRef = useRef<HTMLDivElement>(null);
@@ -171,6 +171,7 @@ export function DayStoryStoryboard() {
                   transition={{ duration: 0.9, ease: EASE_HYANG }}
                   className="photo-frame aspect-[4/5] w-full max-w-[460px]"
                 >
+                  <HyangPhotoStamp />
                   <img
                     src="/images/real/arch-window-sawah.webp"
                     width={828}
@@ -184,7 +185,7 @@ export function DayStoryStoryboard() {
               </motion.div>
             </div>
 
-            {/* Right column: Full tall Joglo facade with uncropped roof crest */}
+            {/* Right column: Full Joglo interior dining hall in natural 4:5 portrait */}
             <motion.div
               style={{ y: facadeY }}
               className="will-change-transform lg:col-span-5 lg:col-start-8 lg:mt-16"
@@ -194,16 +195,17 @@ export function DayStoryStoryboard() {
                 whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.95, delay: 0.08, ease: EASE_HYANG }}
-                className="photo-frame aspect-[828/1260] w-full"
+                className="photo-frame aspect-[4/5] w-full"
               >
+                <HyangPhotoStamp />
                 <img
-                  src="/images/real/arch-facade-roof.webp"
+                  src="/images/real/arch-hero-pendopo.webp"
                   width={828}
-                  height={1260}
-                  alt="Fasad atap gelap Joglo dengan lambang merah hyang dan undakan pintu masuk"
+                  height={1027}
+                  alt="Interior ruang makan Joglo Hyang dengan lampu gantung antik, kaso kayu ekspos, dan jendela kayu"
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-top"
+                  className="h-full w-full object-cover object-center"
                 />
               </motion.div>
             </motion.div>
@@ -276,6 +278,7 @@ export function DayStoryStoryboard() {
                 transition={{ duration: 0.9, ease: EASE_HYANG }}
                 className="photo-frame aspect-[4/5] w-full"
               >
+                <HyangPhotoStamp />
                 <img
                   src="/images/real/arch-coffee-bar.webp"
                   width={828}
@@ -299,6 +302,7 @@ export function DayStoryStoryboard() {
                 transition={{ duration: 0.9, delay: 0.08, ease: EASE_HYANG }}
                 className="photo-frame aspect-[4/5] w-full"
               >
+                <HyangPhotoStamp compact />
                 <img
                   src="/images/real/arch-espresso-craft.webp"
                   width={828}
@@ -345,6 +349,7 @@ export function DayStoryStoryboard() {
                 className="w-[72vw] shrink-0 sm:w-auto"
               >
                 <div className="photo-frame aspect-[4/5] w-full">
+                  <HyangPhotoStamp compact />
                   <img
                     src={item.src}
                     width={828}
@@ -389,8 +394,8 @@ export function DayStoryStoryboard() {
         className="relative overflow-hidden py-24 sm:py-36 lg:py-44"
       >
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-14">
-          {/* Calm Editorial Header + Scroll-Driven Horizon Dial */}
-          <div className="grid grid-cols-1 items-end gap-6 pb-14 sm:pb-20 lg:grid-cols-12">
+          {/* Calm Editorial Header + Modern Architectural Joglo Light-Study */}
+          <div className="grid grid-cols-1 items-end gap-8 pb-14 sm:pb-20 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <span className="tabular-nums text-[0.82rem] text-[#E6B88A]">
                 17.00 — 21.00
@@ -406,15 +411,12 @@ export function DayStoryStoryboard() {
               </motion.h2>
             </div>
 
-            <div className="flex items-end lg:col-span-4 lg:col-start-9 lg:justify-end">
-              <HorizonArcSvg
-                progress={senjaSmooth}
-                className="h-12 w-44 sm:h-14 sm:w-52"
-              />
+            <div className="flex items-end lg:col-span-5 lg:col-start-8 lg:justify-end">
+              <JogloEveningStudySvg progress={senjaSmooth} />
             </div>
           </div>
 
-          {/* Staggered Two-Beat Architectural Gallery (Zero Sliced Overlap) */}
+          {/* Staggered Two-Beat Architectural Gallery */}
           <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-12">
             {/* 17.00 — Courtyard Dusk Plate */}
             <motion.article
@@ -428,6 +430,7 @@ export function DayStoryStoryboard() {
                 transition={{ duration: 0.9, ease: EASE_HYANG }}
                 className="photo-frame aspect-[4/5] w-full"
               >
+                <HyangPhotoStamp />
                 <img
                   src="/images/real/arch-courtyard-senja.webp"
                   width={828}
@@ -470,6 +473,7 @@ export function DayStoryStoryboard() {
                 transition={{ duration: 0.95, delay: 0.08, ease: EASE_HYANG }}
                 className="photo-frame aspect-[4/5] w-full"
               >
+                <HyangPhotoStamp />
                 <img
                   src="/images/real/arch-gebyok-night.webp"
                   width={828}
