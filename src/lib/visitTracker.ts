@@ -154,6 +154,12 @@ function flushSummary(): void {
   );
 }
 
+function isSuspiciousViewport(width: number, height: number): boolean {
+  if (width < 240 || height < 320) return true;
+  if (width === height && width <= 600) return true;
+  return false;
+}
+
 export function trackVisitAction(label: string): void {
   if (!trackingActive || !label) return;
   if (!recordedActions.includes(label)) {
@@ -199,8 +205,12 @@ export function initVisitTracker(): void {
   const host = window.location.hostname;
   const isLocalHost = host === 'localhost' || host === '127.0.0.1';
   const isOwnerExcluded = safeGetStorage(window.localStorage, SKIP_KEY) === '1';
+  const isBotViewport = isSuspiciousViewport(window.innerWidth, window.innerHeight);
 
-  if (!isTestRun && (isLocalHost || isOwnerExcluded || navigator.webdriver)) {
+  if (
+    !isTestRun &&
+    (isLocalHost || isOwnerExcluded || navigator.webdriver || isBotViewport)
+  ) {
     return;
   }
 
@@ -218,11 +228,6 @@ export function initVisitTracker(): void {
     10,
   );
   if (!Number.isFinite(visitCount) || visitCount < 0) visitCount = 0;
-
-  if (!alreadySentEnter) {
-    visitCount += 1;
-    safeSetStorage(window.localStorage, COUNT_KEY, String(visitCount));
-  }
 
   visibleSince = document.visibilityState === 'visible' ? Date.now() : 0;
 
@@ -250,7 +255,7 @@ export function initVisitTracker(): void {
           if (match) addSection(match.label);
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0.01, rootMargin: '-12% 0px -12% 0px' },
     );
 
     window.setTimeout(() => {
@@ -261,41 +266,36 @@ export function initVisitTracker(): void {
     }, 600);
   }
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') {
-      if (visibleSince > 0) {
-        activeMs += Date.now() - visibleSince;
-        visibleSince = 0;
-      }
-      flushSummary();
-    } else {
-      visibleSince = Date.now();
-    }
-  });
-
-  window.addEventListener('pagehide', () => {
-    if (visibleSince > 0) {
-      activeMs += Date.now() - visibleSince;
-      visibleSince = 0;
-    }
-    flushSummary();
-  });
-
-  if (alreadySentEnter) {
-    enterSent = true;
-    return;
-  }
-
   const refTag = extractSourceTag(params);
   const referrer = cleanReferrer(document.referrer);
   const screenSize = `${window.innerWidth}x${window.innerHeight}`;
 
-  window.setTimeout(() => {
+  let enterTimer: number | null = null;
+
+  const clearEnterWatchers = (): void => {
+    if (enterTimer !== null) {
+      window.clearTimeout(enterTimer);
+      enterTimer = null;
+    }
+    window.removeEventListener('pointerdown', onHumanSignal);
+    window.removeEventListener('touchstart', onHumanSignal);
+    window.removeEventListener('wheel', onHumanSignal);
+    window.removeEventListener('keydown', onHumanSignal);
+    window.removeEventListener('scroll', onScrollSignal);
+  };
+
+  const sendEnter = (): void => {
     if (enterSent) return;
+    if (!isTestRun && document.visibilityState !== 'visible') return;
     enterSent = true;
+    clearEnterWatchers();
+
+    visitCount += 1;
+    safeSetStorage(window.localStorage, COUNT_KEY, String(visitCount));
     if (!isTestRun) {
       safeSetStorage(window.sessionStorage, ENTER_SENT_KEY, '1');
     }
+
     addSection('Beranda');
     sendPayload({
       type: 'enter',
@@ -307,5 +307,62 @@ export function initVisitTracker(): void {
       visitCount,
       isTest: isTestRun,
     });
-  }, isTestRun ? 200 : 1200);
+  };
+
+  const scheduleEnterTimer = (): void => {
+    if (enterSent || enterTimer !== null) return;
+    if (!isTestRun && document.visibilityState !== 'visible') return;
+    enterTimer = window.setTimeout(sendEnter, isTestRun ? 200 : 3500);
+  };
+
+  function onHumanSignal(): void {
+    sendEnter();
+  }
+
+  function onScrollSignal(): void {
+    if (window.scrollY > 24) {
+      sendEnter();
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      if (visibleSince > 0) {
+        activeMs += Date.now() - visibleSince;
+        visibleSince = 0;
+      }
+      if (!enterSent && enterTimer !== null) {
+        window.clearTimeout(enterTimer);
+        enterTimer = null;
+      }
+      flushSummary();
+    } else {
+      visibleSince = Date.now();
+      scheduleEnterTimer();
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (visibleSince > 0) {
+      activeMs += Date.now() - visibleSince;
+      visibleSince = 0;
+    }
+    clearEnterWatchers();
+    flushSummary();
+  });
+
+  if (alreadySentEnter) {
+    enterSent = true;
+    return;
+  }
+
+  if (!isTestRun) {
+    window.addEventListener('pointerdown', onHumanSignal, { passive: true });
+    window.addEventListener('touchstart', onHumanSignal, { passive: true });
+    window.addEventListener('wheel', onHumanSignal, { passive: true });
+    window.addEventListener('keydown', onHumanSignal, { passive: true });
+    window.addEventListener('scroll', onScrollSignal, { passive: true });
+  }
+
+  scheduleEnterTimer();
 }

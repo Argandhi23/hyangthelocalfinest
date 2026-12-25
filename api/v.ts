@@ -189,6 +189,16 @@ function isAllowedOrigin(request: Request): boolean {
   }
 }
 
+function isSuspiciousScreen(screen: string): boolean {
+  const match = /^(\d{1,5})x(\d{1,5})$/i.exec(screen);
+  if (!match) return false;
+  const width = Number.parseInt(match[1], 10);
+  const height = Number.parseInt(match[2], 10);
+  if (width < 240 || height < 320) return true;
+  if (width === height && width <= 600) return true;
+  return false;
+}
+
 function silentOk(): Response {
   return new Response(null, {
     status: 204,
@@ -226,6 +236,11 @@ export async function POST(request: Request): Promise<Response> {
       return silentOk();
     }
 
+    const purpose = `${request.headers.get('purpose') ?? ''} ${request.headers.get('sec-purpose') ?? ''}`;
+    if (/prefetch|preview/i.test(purpose)) {
+      return silentOk();
+    }
+
     const rawBody = await request.text();
     if (!rawBody || rawBody.length > 4096) {
       return silentOk();
@@ -257,6 +272,9 @@ export async function POST(request: Request): Promise<Response> {
       const ref = cleanText(payload.ref, 80);
       const referrer = cleanText(payload.referrer, 120);
       const screen = cleanText(payload.screen, 24);
+      if (!isTest && isSuspiciousScreen(screen)) {
+        return silentOk();
+      }
       const path = cleanText(payload.path, 80) || '/';
       const visitCount =
         typeof payload.visitCount === 'number' && Number.isFinite(payload.visitCount)
