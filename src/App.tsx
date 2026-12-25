@@ -62,10 +62,11 @@ function HyangExperience() {
         />
 
         <JogloSectionBridge
-          topColor="#0F0E0D"
+          topColor="transparent"
           bottomColor="#F5F2EB"
           strokeTone="dark"
           variant="gable"
+          className="-mt-[54px] sm:-mt-[74px] lg:mt-0 lg:bg-[#0F0E0D]"
         />
 
         <DayStoryStoryboard />

@@ -34,15 +34,15 @@ export function StoryOpeningHero({ ready, onJumpMenu }: StoryOpeningHeroProps) {
     mass: 0.4,
   });
 
-  const textY = useTransform(smooth, [0, 1], [0, -34]);
-  const plateY = useTransform(smooth, [0, 1], [0, 38]);
+  const textY = useTransform(smooth, [0, 1], [0, -28]);
+  const plateY = useTransform(smooth, [0, 1], [0, 24]);
   const imageDrift = useTransform(smooth, [0, 1], [1.0, 1.07]);
 
   return (
     <section
       id="beranda"
       ref={heroRef}
-      className="relative flex min-h-svh w-full flex-col justify-end overflow-hidden bg-[#0F0E0D] pb-9 pt-24 text-[#F2EFE9] lg:justify-center lg:pb-16 lg:pt-24"
+      className="relative flex min-h-svh w-full flex-col justify-end overflow-hidden bg-[#0F0E0D] pb-20 pt-24 text-[#F2EFE9] sm:pb-24 lg:justify-center lg:pb-16 lg:pt-24"
     >
       {/* Whisper-quiet architectural Joglo blueprint line in desktop negative space */}
       <div
@@ -153,7 +153,7 @@ export function StoryOpeningHero({ ready, onJumpMenu }: StoryOpeningHeroProps) {
           {/* Architectural Portrait — Full-bleed edge-to-edge on mobile, framed right column on desktop */}
           <motion.div
             style={{ y: plateY }}
-            className="absolute inset-0 z-0 will-change-transform lg:static lg:z-10 lg:col-span-5 lg:col-start-8 lg:flex lg:justify-end"
+            className="absolute -inset-y-6 inset-x-0 z-0 will-change-transform lg:static lg:inset-auto lg:z-10 lg:col-span-5 lg:col-start-8 lg:flex lg:justify-end"
           >
             <div className="relative h-full w-full lg:h-auto lg:max-w-[460px]">
               {/* Corner registration ticks on desktop frame only */}

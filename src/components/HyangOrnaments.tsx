@@ -280,11 +280,13 @@ export function JogloSectionBridge({
   bottomColor,
   strokeTone = 'auto',
   variant = 'gable',
+  className = '',
 }: {
   topColor: string;
   bottomColor: string;
   strokeTone?: 'light' | 'dark' | 'auto';
   variant?: 'gable' | 'inverted';
+  className?: string;
 }) {
   const strokeColor =
     strokeTone === 'dark'
@@ -300,8 +302,10 @@ export function JogloSectionBridge({
   return (
     <div
       aria-hidden="true"
-      className="relative w-full overflow-hidden leading-none select-none"
-      style={{ backgroundColor: topColor }}
+      className={`relative z-20 -mb-px w-full overflow-hidden leading-none select-none ${className}`}
+      style={
+        topColor === 'transparent' ? undefined : { backgroundColor: topColor }
+      }
     >
       <svg
         viewBox="0 0 1440 88"
@@ -311,12 +315,12 @@ export function JogloSectionBridge({
       >
         {isInverted ? (
           <path
-            d="M0 24 H576 C622 24 662 34 686 48 L720 68 L754 48 C778 34 818 24 864 24 H1440 V88 H0 Z"
+            d="M0 24 H576 C622 24 662 34 686 48 L720 68 L754 48 C778 34 818 24 864 24 H1440 V92 H0 Z"
             fill={bottomColor}
           />
         ) : (
           <path
-            d="M0 64 H576 C622 64 662 54 686 40 L720 18 L754 40 C778 54 818 64 864 64 H1440 V88 H0 Z"
+            d="M0 64 H576 C622 64 662 54 686 40 L720 18 L754 40 C778 54 818 64 864 64 H1440 V92 H0 Z"
             fill={bottomColor}
           />
         )}

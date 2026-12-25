@@ -31,10 +31,18 @@ function getNeighborPages(center: number): number[] {
   return pages;
 }
 
+function getChapterIndex(page: number): number {
+  let idx = 0;
+  for (let i = 0; i < READER_CHAPTERS.length; i += 1) {
+    if (page >= READER_CHAPTERS[i].page) idx = i;
+  }
+  return idx;
+}
+
 /**
  * Progressive Windowed In-Browser Menu Reader:
  * Mounts image requests strictly for pages near the reader viewport (saves >85% initial
- * bandwidth on mobile & Vercel Hobby Fast Data Transfer) with zero layout shift.
+ * bandwidth on mobile & Vercel Hobby Fast Data Transfer) with rock-solid chapter tracking.
  */
 export function MenuBookModal({ initialPage, onClose }: MenuBookModalProps) {
   const safeInitial = Math.max(1, Math.min(TOTAL_PAGES, initialPage));
@@ -43,9 +51,14 @@ export function MenuBookModal({ initialPage, onClose }: MenuBookModalProps) {
     () => new Set(getNeighborPages(safeInitial)),
   );
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const chapterBarRef = useRef<HTMLDivElement>(null);
+  const chapterBtnRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
   const pageRefs = useRef<Map<number, HTMLElement>>(new Map());
+  const visibleRatiosRef = useRef<Map<number, number>>(new Map());
   const programmaticScrollUntilRef = useRef(0);
   const { stop, start } = useLenisControl();
+
+  const activeChapterIdx = getChapterIndex(activePage);
 
   const ensurePagesMounted = useCallback((pages: number[]) => {
     setMountedPages((prev) => {
@@ -78,12 +91,32 @@ export function MenuBookModal({ initialPage, onClose }: MenuBookModalProps) {
         container.scrollTop + (elRect.top - containerRect.top) - 16,
       );
 
-      programmaticScrollUntilRef.current = performance.now() + 260;
+      programmaticScrollUntilRef.current = performance.now() + 320;
       setActivePage(pageNum);
       container.scrollTop = targetTop;
     },
     [ensurePagesMounted],
   );
+
+  // Calmly keep the active chapter pill visible inside the horizontal bar (never stretches/jumps)
+  useEffect(() => {
+    const bar = chapterBarRef.current;
+    const btn = chapterBtnRefs.current.get(activeChapterIdx);
+    if (!bar || !btn) return;
+
+    const btnLeft = btn.offsetLeft;
+    const btnRight = btnLeft + btn.offsetWidth;
+    const viewLeft = bar.scrollLeft;
+    const viewRight = viewLeft + bar.clientWidth;
+
+    if (btnLeft < viewLeft + 16 || btnRight > viewRight - 16) {
+      const targetLeft = Math.max(
+        0,
+        btnLeft - (bar.clientWidth - btn.offsetWidth) / 2,
+      );
+      bar.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    }
+  }, [activeChapterIdx]);
 
   useEffect(() => {
     stop();
@@ -102,25 +135,41 @@ export function MenuBookModal({ initialPage, onClose }: MenuBookModalProps) {
     return () => window.cancelAnimationFrame(raf);
   }, [safeInitial, jumpToPage]);
 
-  // Active page tracker + tight 450px lookahead image mounter
+  // Persistent visibility map prevents erratic chapter bouncing on partial IO batches
   useEffect(() => {
     const root = scrollContainerRef.current;
     if (!root) return;
+    const ratios = visibleRatiosRef.current;
+    ratios.clear();
 
     const activeObserver = new IntersectionObserver(
       (entries) => {
-        if (performance.now() < programmaticScrollUntilRef.current) return;
-        let bestPage = -1;
-        let bestRatio = 0;
         for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
-            const p = Number(entry.target.getAttribute('data-page'));
-            if (!Number.isNaN(p)) {
-              bestRatio = entry.intersectionRatio;
-              bestPage = p;
-            }
+          const p = Number(entry.target.getAttribute('data-page'));
+          if (Number.isNaN(p)) continue;
+          if (entry.isIntersecting && entry.intersectionRatio > 0) {
+            ratios.set(p, entry.intersectionRatio);
+          } else {
+            ratios.delete(p);
           }
         }
+
+        if (performance.now() < programmaticScrollUntilRef.current) return;
+
+        let bestPage = -1;
+        let bestRatio = 0;
+        for (const [page, ratio] of ratios.entries()) {
+          if (
+            ratio > bestRatio + 0.02 ||
+            (Math.abs(ratio - bestRatio) <= 0.02 &&
+              bestPage !== -1 &&
+              page < bestPage)
+          ) {
+            bestRatio = ratio;
+            bestPage = page;
+          }
+        }
+
         if (bestPage > 0) {
           setActivePage(bestPage);
           ensurePagesMounted(getNeighborPages(bestPage));
@@ -128,7 +177,7 @@ export function MenuBookModal({ initialPage, onClose }: MenuBookModalProps) {
       },
       {
         root,
-        threshold: [0.25, 0.5, 0.75],
+        threshold: [0, 0.2, 0.4, 0.6, 0.8],
       },
     );
 
@@ -158,6 +207,7 @@ export function MenuBookModal({ initialPage, onClose }: MenuBookModalProps) {
     return () => {
       activeObserver.disconnect();
       mountObserver.disconnect();
+      ratios.clear();
     };
   }, [ensurePagesMounted]);
 
@@ -187,7 +237,7 @@ export function MenuBookModal({ initialPage, onClose }: MenuBookModalProps) {
       <div className="shrink-0 border-b border-[#F2EFE9]/10 bg-[#0F0E0D]">
         <div className="mx-auto flex max-w-[1040px] items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex min-w-0 items-baseline gap-3">
-            <span className="tabular-nums text-[0.8rem] text-[#F2EFE9]/50">
+            <span className="shrink-0 whitespace-nowrap tabular-nums text-[0.8rem] text-[#F2EFE9]/50">
               {String(activeInfo.page).padStart(2, '0')} / {TOTAL_PAGES}
             </span>
             <p className="truncate font-serif-editorial text-[1.25rem] sm:text-[1.45rem]">
@@ -216,33 +266,30 @@ export function MenuBookModal({ initialPage, onClose }: MenuBookModalProps) {
           </div>
         </div>
 
-        {/* Chapter Jump Bar */}
+        {/* Stable Chapter Jump Bar (Zero layoutId projection jitter) */}
         <div className="border-t border-[#F2EFE9]/8 bg-[#141312]">
-          <div className="no-scrollbar mx-auto flex max-w-[1040px] items-center gap-1.5 overflow-x-auto px-4 py-2 sm:px-6">
+          <div
+            ref={chapterBarRef}
+            className="no-scrollbar mx-auto flex max-w-[1040px] items-center gap-1.5 overflow-x-auto px-4 py-2 sm:px-6"
+          >
             {READER_CHAPTERS.map((chap, idx) => {
-              const nextChap = READER_CHAPTERS[idx + 1];
-              const isCurrent =
-                activePage >= chap.page &&
-                (!nextChap || activePage < nextChap.page);
+              const isCurrent = idx === activeChapterIdx;
               return (
                 <button
                   key={chap.label}
+                  ref={(el) => {
+                    if (el) chapterBtnRefs.current.set(idx, el);
+                    else chapterBtnRefs.current.delete(idx);
+                  }}
                   type="button"
                   onClick={() => jumpToPage(chap.page)}
-                  className={`relative isolate shrink-0 cursor-pointer rounded-full px-3 py-1 text-[0.76rem] transition-colors ${
+                  className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1 text-[0.76rem] transition-colors duration-200 ${
                     isCurrent
-                      ? 'font-medium text-[#F5F2EB]'
-                      : 'text-[#F2EFE9]/65 hover:text-[#F2EFE9]'
+                      ? 'bg-[#B63B35] font-medium text-[#F5F2EB]'
+                      : 'bg-transparent text-[#F2EFE9]/65 hover:bg-[#F2EFE9]/10 hover:text-[#F2EFE9]'
                   }`}
                 >
-                  {isCurrent && (
-                    <motion.span
-                      layoutId="hyangReaderChapterPill"
-                      transition={{ duration: 0.34, ease: EASE_HYANG }}
-                      className="absolute inset-0 -z-10 rounded-full bg-[#B63B35]"
-                    />
-                  )}
-                  <span className="relative z-10">{chap.label}</span>
+                  {chap.label}
                 </button>
               );
             })}
