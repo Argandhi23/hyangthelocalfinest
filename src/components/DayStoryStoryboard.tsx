@@ -316,39 +316,39 @@ export function DayStoryStoryboard() {
             </motion.div>
           </div>
 
-          {/* Minimal 3-Photo Architectural Craft Triptych */}
-          <div className="no-scrollbar mt-12 flex gap-5 overflow-x-auto pb-2 sm:mt-20 sm:grid sm:grid-cols-3 sm:gap-7 sm:overflow-visible">
+          {/* Clean 3-Photo Architectural Triptych — Editorial 1+2 Mosaic on Mobile (zero horizontal scroll trap) */}
+          <div className="mt-10 grid grid-cols-2 gap-3.5 sm:mt-20 sm:grid-cols-3 sm:gap-7">
             {[
               {
                 src: '/images/real/arch-golden-counter.webp',
-                label: 'Cahaya & Bar',
                 alt: 'Sinar matahari sore melintasi meja marmer hitam dan kursi rotan menghadap taman',
               },
               {
                 src: '/images/real/arch-bean-loft.webp',
-                label: 'Loteng Biji',
                 alt: 'Karung goni biji kopi tersusun di rak loteng besi dan rotan di bawah atap kayu',
               },
               {
                 src: '/images/real/arch-timber-1969.webp',
-                label: 'Kayu 1969',
                 alt: 'Detail ukiran tahun 1969 pada balok kayu jati struktur Joglo Hyang',
               },
             ].map((item, idx) => (
-              <motion.figure
+              <motion.div
                 key={item.src}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                whileTap={{ scale: 0.985 }}
                 transition={{
                   duration: 0.68,
                   delay: idx * 0.08,
                   ease: EASE_HYANG,
                 }}
-                className="w-[72vw] shrink-0 sm:w-auto"
+                className={idx === 0 ? 'col-span-2 sm:col-span-1' : ''}
               >
-                <div className="photo-frame aspect-[4/5] w-full">
+                <div
+                  className={`photo-frame w-full ${
+                    idx === 0 ? 'aspect-[4/3] sm:aspect-[4/5]' : 'aspect-[4/5]'
+                  }`}
+                >
                   <HyangPhotoStamp compact />
                   <img
                     src={item.src}
@@ -360,10 +360,7 @@ export function DayStoryStoryboard() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <figcaption className="mt-3 text-[0.8rem] opacity-64">
-                  {item.label}
-                </figcaption>
-              </motion.figure>
+              </motion.div>
             ))}
           </div>
         </div>

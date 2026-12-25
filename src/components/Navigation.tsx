@@ -12,7 +12,7 @@ interface NavigationProps {
 }
 
 const NAV_ITEMS = [
-  { id: 'cerita', label: 'Cerita' },
+  { id: 'cerita', label: 'Ruang' },
   { id: 'menu', label: 'Menu' },
   { id: 'kunjungan', label: 'Lokasi' },
 ] as const;
