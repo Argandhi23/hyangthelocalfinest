@@ -20,8 +20,16 @@ const NAV_ITEMS = [
 export function Navigation({ ready, onNavigate }: NavigationProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [sidebarOpenSeq, setSidebarOpenSeq] = useState(0);
   const [activeSection, setActiveSection] = useState<string>('beranda');
   const { stop, start } = useLenisControl();
+
+  const toggleMenu = () => {
+    if (!menuOpen) {
+      setSidebarOpenSeq((n) => n + 1);
+    }
+    setMenuOpen((prev) => !prev);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -176,7 +184,7 @@ export function Navigation({ ready, onNavigate }: NavigationProps) {
             <motion.button
               type="button"
               whileTap={{ scale: 0.9 }}
-              onClick={() => setMenuOpen((prev) => !prev)}
+              onClick={toggleMenu}
               aria-expanded={menuOpen}
               aria-controls="hyang-mobile-sidebar"
               aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
@@ -292,11 +300,12 @@ export function Navigation({ ready, onNavigate }: NavigationProps) {
                 transition={{ duration: 0.38, delay: 0.2, ease: EASE_HYANG }}
                 className="space-y-5"
               >
-                {/* Quiet elevated Joglo architectural drawing */}
+                {/* Quiet elevated Joglo architectural drawing — replays cleanly on every open */}
                 <JogloArchitecturalSvg
+                  key={`sidebar-joglo-${sidebarOpenSeq}`}
                   animateOnView={false}
-                  delay={0.18}
-                  className="h-auto w-44 text-[#F2EFE9]/30"
+                  delay={0.26}
+                  className="h-auto w-44 text-[#F2EFE9]/40"
                 />
 
                 <div className="space-y-1.5 border-t border-[#F2EFE9]/12 pt-5 text-[0.82rem] text-[#F2EFE9]/58">

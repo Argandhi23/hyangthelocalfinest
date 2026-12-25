@@ -185,14 +185,14 @@ export function StoryOpeningHero({ ready, onJumpMenu }: StoryOpeningHeroProps) {
                   <picture className="block h-full w-full">
                     <source
                       media="(max-width: 767px)"
-                      srcSet="/images/real/arch-facade-roof-sm.webp"
+                      srcSet="/images/real/arch-hero-facade-sm.webp"
                       type="image/webp"
                     />
                     <motion.img
-                      src="/images/real/arch-facade-roof.webp"
+                      src="/images/real/arch-hero-facade.webp"
                       width={828}
                       height={1260}
-                      alt="Fasad atap gelap Joglo Hyang dengan lambang merah dan pintu kayu hangat di Madiun"
+                      alt="Fasad atap gelap Joglo Hyang dengan pintu kayu hangat dan taman di Madiun"
                       fetchPriority="high"
                       decoding="async"
                       style={{ scale: imageDrift }}

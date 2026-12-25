@@ -64,12 +64,8 @@ export function MenuPdfSection({ onOpenMenuBook }: MenuPdfSectionProps) {
             className="lg:col-span-6 lg:col-start-7"
           >
             <h2 className="display-section font-serif-editorial">Buku Menu.</h2>
-            <p className="mt-4 max-w-[38ch] text-[0.98rem] leading-[1.7] text-[#171513]/72">
-              Kopi, heritage elixir, sajian Nusantara, hingga pastry — baca
-              langsung tanpa unduh.
-            </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-6">
+            <div className="mt-8 flex flex-wrap items-center gap-6">
               <button
                 type="button"
                 onClick={() => onOpenMenuBook(1)}

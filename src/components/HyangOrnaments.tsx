@@ -133,10 +133,17 @@ export function JogloArchitecturalSvg({
           cy="14"
           r="1.4"
           fill="#B63B35"
-          initial={{ scale: 0, opacity: 0 }}
-          whileInView={{ scale: 1, opacity: 0.95 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4, delay: delay + 0.38, ease: EASE_HYANG }}
+          {...(animateOnView
+            ? {
+                initial: { scale: 0, opacity: 0 },
+                whileInView: { scale: 1, opacity: 0.95 },
+                viewport: { once: true, amount: 0.15 },
+              }
+            : {
+                initial: { scale: 0, opacity: 0 },
+                animate: { scale: 1, opacity: 0.95 },
+              })}
+          transition={{ duration: 0.45, delay: delay + 0.44, ease: EASE_HYANG }}
         />
       )}
     </svg>
