@@ -3,6 +3,7 @@ import { BookOpen, ExternalLink } from 'lucide-react';
 import { HYANG_INFO } from '../data/hyangData';
 import { EASE_HYANG } from '../lib/motionTokens';
 import { ArchitecturalCornerTicks } from './HyangOrnaments';
+import { trackVisitAction } from '../lib/visitTracker';
 
 interface MenuPdfSectionProps {
   onOpenMenuBook: (initialPage?: number) => void;
@@ -90,6 +91,7 @@ export function MenuPdfSection({ onOpenMenuBook }: MenuPdfSectionProps) {
                 href={HYANG_INFO.links.menuPdfPreview}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackVisitAction('Menu Google Drive')}
                 className="editorial-link text-[0.88rem] text-[#171513]/78 transition-colors hover:text-[#171513]"
               >
                 <span>Google Drive</span>

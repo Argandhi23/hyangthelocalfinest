@@ -8,6 +8,7 @@ import {
   JogloArchitecturalSvg,
   JogloInlineDivider,
 } from './HyangOrnaments';
+import { trackVisitAction } from '../lib/visitTracker';
 
 const CURRENT_YEAR = 2026;
 
@@ -88,6 +89,7 @@ export function VisitAndFooter() {
                 href={HYANG_INFO.links.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackVisitAction('Reservasi WhatsApp')}
                 className="group flex items-center justify-between py-5 text-[1.02rem] transition-colors duration-300 hover:text-[#F5F2EB]"
               >
                 <span className="transition-transform duration-300 group-hover:translate-x-1.5">
@@ -104,6 +106,7 @@ export function VisitAndFooter() {
                 href={HYANG_INFO.links.maps}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackVisitAction('Google Maps')}
                 className="group flex items-center justify-between py-5 text-[1.02rem] text-[#F2EFE9]/88 transition-colors duration-300 hover:text-[#F5F2EB]"
               >
                 <span className="transition-transform duration-300 group-hover:translate-x-1.5">
@@ -120,6 +123,7 @@ export function VisitAndFooter() {
                 href={HYANG_INFO.links.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackVisitAction('Instagram @hyang.localfinest')}
                 className="group flex items-center justify-between py-5 text-[1.02rem] text-[#F2EFE9]/88 transition-colors duration-300 hover:text-[#F5F2EB]"
               >
                 <span className="transition-transform duration-300 group-hover:translate-x-1.5">
@@ -138,6 +142,7 @@ export function VisitAndFooter() {
                     href={HYANG_INFO.links.gofood}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackVisitAction('GoFood')}
                     className="editorial-link"
                   >
                     GoFood
@@ -146,6 +151,7 @@ export function VisitAndFooter() {
                     href={HYANG_INFO.links.shopeefood}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackVisitAction('ShopeeFood')}
                     className="editorial-link"
                   >
                     ShopeeFood

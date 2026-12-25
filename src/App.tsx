@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   AnimatePresence,
   MotionConfig,
@@ -16,6 +16,7 @@ import { MenuPdfSection } from './components/MenuPdfSection';
 import { VisitAndFooter } from './components/VisitAndFooter';
 import { MenuBookModal } from './components/MenuBookModal';
 import { JogloSectionBridge } from './components/HyangOrnaments';
+import { initVisitTracker, trackVisitAction } from './lib/visitTracker';
 
 function HyangExperience() {
   const [preloaderDone, setPreloaderDone] = useState(false);
@@ -25,6 +26,10 @@ function HyangExperience() {
 
   const { scrollYProgress } = useScroll();
   const smoothBar = useSpring(scrollYProgress, { stiffness: 180, damping: 32 });
+
+  useEffect(() => {
+    initVisitTracker();
+  }, []);
 
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderDone(true);
@@ -38,6 +43,7 @@ function HyangExperience() {
   );
 
   const handleOpenMenuBook = useCallback((initialPage = 1) => {
+    trackVisitAction('Buka Buku Menu');
     setMenuBookPage(initialPage);
     setMenuBookOpen(true);
   }, []);
